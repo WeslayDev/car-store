@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Carro</title>
+  <style>.error { color: red; font-size: 0.8em; }</style>
+</head>
+<body>
+<h1>Editar Carro</h1>
+<form th:action="@{/cars/update}" th:object="${carDTO}" method="post">
+  <input type="hidden" th:field="*{id}">
+  <div>
+    <label for="name">Nome:</label>
+    <input type="text" id="name" th:field="*{name}">
+    <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+  </div>
+  <div>
+    <label for="color">Cor:</label>
+    <input type="text" id="color" th:field="*{color}">
+    <div class="error" th:if="${#fields.hasErrors('color')}" th:errors="*{color}"></div>
+  </div>
+  <div>
+    <button type="submit">Atualizar</button>
+  </div>
+</form>
+<p><a th:href="@{/cars}">Voltar ao dashboard</a></p>
+</body>
+</html>

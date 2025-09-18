@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Carros Cadastrados</title>
+</head>
+<body>
+<h1>Dashboard de Carros</h1>
+<p><a th:href="@{/}">Cadastrar novo carro</a></p>
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+  <tr>
+    <th>Nome</th>
+    <th>Cor</th>
+    <th>Ações</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="car : ${cars}">
+    <td th:text="${car.name}">Nome</td>
+    <td th:text="${car.color}">Cor</td>
+    <td>
+      <a th:href="@{/cars/edit/{id}(id=${car.id})}">Editar</a> |
+      <a th:href="@{/cars/delete/{id}(id=${car.id})}">Remover</a>
+    </td>
+  </tr>
+  <tr th:if="${#lists.isEmpty(cars)}">
+    <td colspan="3">Nenhum carro cadastrado</td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>
